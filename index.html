@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreya Doshi | Portfolio</title>
+
+<!-- fonts from google -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Allison&family=League+Spartan:wght@700&display=swap" rel="stylesheet">
+
+<!-- icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: 'Poppins', sans-serif;
+  background-color: white;
+  color: #555a25;
+}
+
+.container {
+  width: 1100px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* rows and columns */
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.col {
+  float: left;
+  width: 50%;
+}
+
+.script {
+  font-family: 'Allison', cursive;
+  font-weight: normal;
+}
+
+
+/* ---------- hero ---------- */
+
+#hero {
+  border: 2px solid #555a25;
+  border-radius: 50px;
+  padding: 40px 20px 35px 20px;
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+#hero .name-col {
+  width: 47%;
+  text-align: right;
+  padding-top: 70px;
+  padding-right: 10px;
+}
+
+#hero .avatar-col {
+  width: 53%;
+  text-align: left;
+}
+
+#hero .name {
+  font-size: 105px;
+  margin: 0;
+  line-height: 1;
+}
+
+/* girl peeks up from behind the word */
+.avatar-box {
+  display: inline-block;
+  position: relative;
+  top: 12px;
+  vertical-align: bottom;
+  opacity: 0;
+  animation: peek 0.9s ease-out 0.8s forwards;
+}
+
+.avatar {
+  height: 200px;
+  display: block;
+}
+
+/* same girl with one eye closed, shown for a moment so she winks */
+.wink {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  animation: wink 0.7s 2.2s;
+}
+
+@keyframes peek {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wink {
+  0%, 100% { opacity: 0; }
+  10%, 85% { opacity: 1; }
+}
+
+/* three little lines next to the girl, softly blinking */
+.sparkle {
+  display: inline-block;
+  position: relative;
+  width: 70px;
+  height: 75px;
+  vertical-align: bottom;
+  top: -85px;
+  margin-left: -12px;
+  animation: fadeIn 0.6s ease-out 1.4s both, blink 3s ease-in-out 2s infinite;
+}
+
+.sparkle span {
+  position: absolute;
+  height: 9px;
+  border-radius: 9px;
+  background-color: #555a25;
+  transform-origin: left center;
+}
+
+.sparkle .s1 { left: 4px; top: 30px; width: 32px; transform: rotate(-57deg); }
+.sparkle .s2 { left: 19px; top: 43px; width: 40px; transform: rotate(-37deg); }
+.sparkle .s3 { left: 27px; top: 59px; width: 30px; transform: rotate(-12deg); }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+#hero h1 {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 190px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 0.9;
+  letter-spacing: -4px;
+  position: relative;
+}
+
+#hero .title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #5c5f45;
+  margin: 10px 0 0 0;
+}
+
+/* sequential fade in */
+.fade {
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+
+.fade1 { animation-delay: 0.2s; }
+.fade2 { animation-delay: 0.8s; }
+.fade3 { animation-delay: 1.4s; }
+.fade4 { animation-delay: 2s; }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* sections fade up as you scroll to them
+   (older browsers skip this and just show everything) */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal ease-out both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+
+  /* skill pills pop in like bubbles, one after another,
+     timed against the whole skills row so you can see it happen */
+  #skills .row {
+    view-timeline-name: --skills;
+  }
+
+  .pill {
+    animation: bubble linear both;
+    animation-timeline: --skills;
+  }
+
+  .left .pill:nth-child(1)  { animation-range: entry 0% entry 30%; }
+  .right .pill:nth-child(1) { animation-range: entry 10% entry 40%; }
+  .left .pill:nth-child(2)  { animation-range: entry 20% entry 50%; }
+  .right .pill:nth-child(2) { animation-range: entry 30% entry 60%; }
+  .left .pill:nth-child(3)  { animation-range: entry 40% entry 70%; }
+  .right .pill:nth-child(3) { animation-range: entry 50% entry 80%; }
+}
+
+/* project cards slide in from outside the screen */
+@supports (animation-timeline: view()) {
+  .from-left,
+  .from-right {
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+
+  .from-left { animation-name: slideFromLeft; }
+  .from-right { animation-name: slideFromRight; }
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    translate: -60vw 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes slideFromRight {
+  from {
+    opacity: 0;
+    translate: 60vw 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* LET'S and TOGETHER meet in the middle, then Collaborate writes itself,
+   then the button gives a little nudge - all as the contact part scrolls in */
+@supports (animation-timeline: view()) {
+  #contact {
+    view-timeline-name: --contact;
+  }
+
+  #contact .lets {
+    animation: slideFromLeft ease-out both;
+    animation-timeline: --contact;
+    animation-range: entry 5% entry 45%;
+  }
+
+  #contact .together {
+    animation: slideFromRight ease-out both;
+    animation-timeline: --contact;
+    animation-range: entry 5% entry 45%;
+  }
+
+  #contact .collab {
+    animation: write linear both;
+    animation-timeline: --contact;
+    animation-range: entry 45% entry 75%;
+  }
+
+  .email-btn {
+    animation: nudge ease-in-out both;
+    animation-timeline: --contact;
+    animation-range: entry 75% entry 95%;
+  }
+
+  /* icon window opens during the nudge and the icons roll past
+     (no fill so hover still works after) */
+  .email-btn .roll {
+    animation: peekIcon linear;
+    animation-timeline: --contact;
+    animation-range: entry 75% entry 95%;
+  }
+
+  .email-btn .roll-inner {
+    animation: roll linear;
+    animation-timeline: --contact;
+    animation-range: entry 75% entry 95%;
+  }
+}
+
+/* about box: photo wipes up, then "me" writes itself, then the line draws across */
+@supports (animation-timeline: view()) {
+  #about {
+    view-timeline-name: --about;
+  }
+
+  .about-img {
+    animation: wipeUp ease-out both;
+    animation-timeline: --about;
+    animation-range: entry 20% entry 55%;
+  }
+
+  #about .me {
+    animation: write linear both;
+    animation-timeline: --about;
+    animation-range: entry 35% entry 65%;
+  }
+
+  #about hr {
+    transform-origin: left;
+    animation: drawLine ease-out both;
+    animation-timeline: --about;
+    animation-range: entry 70% entry 95%;
+  }
+}
+
+@keyframes wipeUp {
+  from { clip-path: inset(100% 0 0 0 round 30px); }
+  to { clip-path: inset(0 0 0 0 round 30px); }
+}
+
+@keyframes drawLine {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+/* uncover the word from left to right like it is being written */
+@keyframes write {
+  from { clip-path: inset(-40px 100% -40px -40px); }
+  to { clip-path: inset(-40px -40px -40px -40px); }
+}
+
+@keyframes nudge {
+  0%, 100% { translate: 0 0; }
+  40% { translate: 0 -10px; }
+  70% { translate: 0 3px; }
+}
+
+@keyframes peekIcon {
+  0%, 100% { width: 0; opacity: 0; }
+  20%, 85% { width: 44px; opacity: 1; }
+}
+
+/* linkedin -> instagram -> behance -> mail -> linkedin again (same as start so the loop is smooth) */
+@keyframes roll {
+  0%, 20% { transform: translateY(0); }
+  25%, 45% { transform: translateY(-34px); }
+  50%, 70% { transform: translateY(-68px); }
+  75%, 95% { transform: translateY(-102px); }
+  100% { transform: translateY(-136px); }
+}
+
+@keyframes bubble {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+    translate: 0 30px;
+  }
+  70% {
+    opacity: 1;
+    scale: 1.06;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+
+/* ---------- about ---------- */
+
+#about {
+  background-color: #a1ae79;
+  border-radius: 90px;
+  padding: 40px 60px 30px 60px;
+  margin-bottom: 50px;
+}
+
+#about h2 {
+  color: white;
+  font-size: 85px;
+  font-weight: 800;
+  text-align: center;
+  margin: 0;
+  line-height: 1;
+}
+
+#about .me {
+  display: block;
+  width: fit-content;
+  color: #555a25;
+  font-size: 160px;
+  line-height: 0.5;
+  margin: -25px auto 30px auto;
+  position: relative;
+  left: 45px;
+}
+
+#about .text {
+  width: 55%;
+  padding-right: 40px;
+}
+
+#about .text p {
+  color: white;
+  font-size: 19px;
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 1.55;
+  margin-top: 0;
+}
+
+#about .pic {
+  width: 45%;
+}
+
+.about-img {
+  transition: rotate 0.5s;
+  border: 3px solid #555a25;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.about-img img {
+  width: 100%;
+  display: block;
+  transition: transform 0.6s;
+}
+
+.about-img:hover {
+  rotate: -2deg;
+}
+
+.about-img img:hover {
+  transform: scale(1.1);
+}
+
+#about hr {
+  border: none;
+  border-top: 2px solid white;
+  margin: 30px 0 0 0;
+}
+
+
+/* ---------- skills ---------- */
+
+#skills h2 {
+  font-size: 95px;
+  font-weight: 800;
+  text-align: center;
+  margin: 0;
+  line-height: 1;
+}
+
+#skills .side {
+  width: 38%;
+  padding-top: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+#skills .middle {
+  width: 24%;
+  text-align: center;
+}
+
+#skills .middle img {
+  height: 560px;
+}
+
+.pill {
+  background-color: #a1ae79;
+  color: white;
+  font-weight: 800;
+  font-size: 22px;
+  text-align: center;
+  padding: 18px 10px;
+  border-radius: 50px;
+  margin-bottom: 45px;
+  width: 85%;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.pill.dark {
+  background-color: #555a25;
+}
+
+/* left pills lean on the photo, middle one sticks out */
+.left .pill {
+  margin-left: 15%;
+  margin-right: -20px;
+}
+
+.left .pill.dark {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.right .pill {
+  margin-left: -20px;
+}
+
+.right .pill.dark {
+  margin-left: 15%;
+}
+
+.pill:hover {
+  transform: scale(1.08);
+  background-color: #555a25;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.pill.dark:hover {
+  background-color: #a1ae79;
+}
+
+.strip {
+  background-color: #555a25;
+  height: 40px;
+}
+
+
+/* ---------- projects ---------- */
+
+#projects {
+  padding-top: 50px;
+}
+
+.project {
+  width: 48%;
+  padding: 30px 35px 25px 35px;
+  margin-bottom: 40px;
+}
+
+/* second card in each row sits on the right, leaving a gap in the middle */
+.project:nth-child(2) {
+  float: right;
+}
+
+.project.green {
+  background-color: #a1ae79;
+  border-radius: 60px;
+}
+
+.project h3 {
+  font-size: 72px;
+  font-weight: 800;
+  color: #a1ae79;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.project .script {
+  display: block;
+  font-size: 72px;
+  color: #555a25;
+  line-height: 0.6;
+  margin: -5px 0 25px 0;
+  padding-left: 140px;
+  transition: transform 0.4s;
+}
+
+.project:hover .script {
+  transform: translateX(8px);
+}
+
+.project.green h3 {
+  color: #555a25;
+}
+
+.project.green .script {
+  color: white;
+}
+
+.project-img {
+  height: 270px;
+  overflow: hidden;
+}
+
+.project-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.6s;
+}
+
+.project-img img:hover {
+  transform: scale(1.15);
+}
+
+.project p {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  color: #333;
+  min-height: 60px;
+  margin: 20px 0 0 0;
+}
+
+
+/* ---------- contact ---------- */
+
+#contact {
+  padding: 120px 0 130px 0;
+}
+
+/* keep the text, line and icons together in the middle */
+#contact .row {
+  width: 1000px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+#contact .left {
+  width: 72%;
+  text-align: center;
+  padding: 10px 70px 0 0;
+}
+
+#contact .right {
+  width: 28%;
+  text-align: center;
+  border-left: 2px solid #c9cfb3;
+  padding: 10px 0;
+}
+
+#contact h2 {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 96px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 0.95;
+  letter-spacing: -2px;
+}
+
+/* script word sits up a little, like it is written next to LET'S */
+#contact h2 span {
+  display: inline-block;
+}
+
+#contact h2 .script {
+  font-size: 110px;
+  letter-spacing: 0;
+  position: relative;
+  top: -18px;
+  margin-left: -5px;
+}
+
+.email-btn {
+  display: inline-block;
+  background-color: #a1ae79;
+  color: #555a25;
+  font-weight: 800;
+  font-size: 28px;
+  text-decoration: none;
+  padding: 10px 50px;
+  border-radius: 50px;
+  margin-top: 50px;
+  transition: all 0.4s;
+}
+
+/* small window in the button that rolls through all the contact icons on hover */
+.email-btn .roll {
+  display: inline-block;
+  width: 0;
+  height: 34px;
+  opacity: 0;
+  overflow: hidden;
+  vertical-align: middle;
+  transition: all 0.4s;
+}
+
+.email-btn .roll-inner {
+  display: block;
+}
+
+.email-btn .roll i {
+  display: block;
+  height: 34px;
+  line-height: 34px;
+  text-align: center;
+}
+
+.email-btn:hover {
+  background-color: #555a25;
+  color: white;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+.email-btn:hover .roll {
+  width: 44px;
+  opacity: 1;
+}
+
+.email-btn:hover .roll-inner {
+  animation: roll 3.2s ease-in-out infinite;
+}
+
+.email {
+  font-size: 18px;
+  letter-spacing: 1px;
+  margin: 25px 0 0 0;
+}
+
+.icon {
+  display: block;
+  font-size: 38px;
+  color: #555a25;
+  margin: 18px 0 48px 0;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.icon:last-child {
+  margin-bottom: 0;
+}
+
+.icon:hover {
+  color: #a1ae79;
+  transform: translateY(-4px);
+}
+
+
+/* turn animations off for people who asked their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fade,
+  .avatar-box {
+    opacity: 1;
+  }
+}
+
+
+/* for phones */
+@media (max-width: 800px) {
+  .col,
+  #about .text,
+  #about .pic,
+  #skills .side,
+  #skills .middle,
+  #contact .left,
+  #contact .right {
+    width: 100%;
+  }
+
+  #hero h1 { font-size: 75px; letter-spacing: 0; }
+  #hero .name { font-size: 45px; }
+  #hero .name-col, #hero .avatar-col { width: 100%; text-align: center; padding: 0; }
+  .avatar { height: 150px; }
+  .avatar-box { top: 8px; }
+  .sparkle { display: none; }
+  #hero .title { font-size: 16px; }
+  #about { padding: 30px; border-radius: 40px; }
+  #about h2, #skills h2 { font-size: 50px; }
+  #about .me { font-size: 80px; left: 25px; }
+  #about .text { padding-right: 0; }
+  #about .text p { font-size: 15px; }
+  .left .pill, .right .pill, .left .pill.dark, .right .pill.dark { width: 100%; margin: 0 0 20px 0; }
+  #skills .middle img { height: 400px; }
+  .project h3 { font-size: 50px; }
+  .project .script { padding-left: 80px; }
+  #contact h2 { font-size: 50px; }
+  #contact h2 .script { font-size: 50px; }
+  .email-btn { font-size: 18px; padding: 10px 25px; }
+  #contact .right { border-left: none; }
+  #contact .left { padding-right: 0; }
+  #contact { padding: 60px 0; }
+  #contact h2 .script { top: -8px; }
+  .icon { display: inline-block; margin: 20px 12px 0 12px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- hero -->
+  <div id="hero">
+    <div class="row">
+      <div class="col name-col">
+        <p class="name script fade fade1">Shreya Doshi's</p>
+      </div>
+      <div class="col avatar-col">
+        <span class="avatar-box"><img class="avatar" src="images/avatar.png" alt="Illustration of Shreya"><img class="avatar wink" src="images/avatar-wink.png" alt=""></span><span class="sparkle"><span class="s1"></span><span class="s2"></span><span class="s3"></span></span>
+      </div>
+    </div>
+    <h1 class="fade fade3">Portfolio</h1>
+    <p class="title fade fade4">Visual Communication Designer</p>
+  </div>
+
+
+  <!-- about -->
+  <div id="about" class="reveal">
+    <h2>All ABOUT</h2>
+    <span class="me script">me</span>
+
+    <div class="row">
+      <div class="col text">
+        <p>I'm a curious communication designer who loves turning ideas into meaningful visual experiences. I'm passionate about design, visual storytelling, and creative work that connects with people.</p>
+        <p>When I'm not designing, you'll find me sketching, experimenting with new creative ideas, exploring design trends, or working on personal projects. I'm always excited to take on projects that challenge me, help me learn something new and allow me to bring ideas to life.</p>
+      </div>
+      <div class="col pic">
+        <div class="about-img">
+          <img src="images/about.jpg" alt="Shreya Doshi">
+        </div>
+      </div>
+    </div>
+
+    <hr>
+  </div>
+
+
+  <!-- skills -->
+  <div id="skills">
+    <h2 class="reveal">SKILLS</h2>
+
+    <div class="row">
+      <div class="col side left">
+        <div class="pill">Brand Identity</div>
+        <div class="pill dark">Visual Storytelling</div>
+        <div class="pill">UI/UX Design</div>
+      </div>
+      <div class="col middle">
+        <img src="images/skills.jpg" alt="Shreya Doshi">
+      </div>
+      <div class="col side right">
+        <div class="pill">Packaging Design</div>
+        <div class="pill dark">Creative Direction</div>
+        <div class="pill">Letterform Design</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip"></div>
+
+
+  <!-- projects -->
+  <div id="projects">
+
+    <div class="row">
+      <div class="col project from-left">
+        <h3>NGO</h3>
+        <span class="script">Rebranding</span>
+        <div class="project-img">
+          <img src="images/cry.jpg" alt="CRY rebranding">
+        </div>
+        <p>Redesigned the brand identity and visual communication for CRY.</p>
+      </div>
+
+      <div class="col project green from-right">
+        <h3>COOKBOOK</h3>
+        <span class="script">Illustration</span>
+        <div class="project-img">
+          <img src="images/pickling.jpg" alt="A Guide to Pickling and Fermentation">
+        </div>
+        <p>Conducted extensive research on pickling and fermentation and designed a comprehensive cookbook, including its layout and illustrations.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col project green from-left">
+        <h3>Branding &amp;</h3>
+        <span class="script">packaging</span>
+        <div class="project-img">
+          <img src="images/branding.jpg" alt="SS Fragrance perfume packaging">
+        </div>
+        <p>Developed a product brand identity for a perfume, including creative planning and packaging design.</p>
+      </div>
+
+      <div class="col project from-right">
+        <h3>Storybook</h3>
+        <span class="script">illustration</span>
+        <div class="project-img">
+          <img src="images/zuzu.jpg" alt="Zuzu's First Space Adventure">
+        </div>
+        <p>Created original illustrations from scratch in Adobe Illustrator for a children's storybook targeted at the 4-6 age group.</p>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- contact -->
+  <div id="contact">
+    <div class="row">
+      <div class="col left">
+        <h2><span class="lets">LET'S</span> <span class="script collab">Collaborate</span><br><span class="together">TOGETHER</span></h2>
+        <a class="email-btn" href="mailto:shreya.doshi@gmail.com">Let's start a conversation <span class="roll"><span class="roll-inner"><i class="fa-brands fa-linkedin"></i><i class="fa-brands fa-instagram"></i><i class="fa-brands fa-behance"></i><i class="fa-regular fa-envelope"></i><i class="fa-brands fa-linkedin"></i></span></span></a>
+        <p class="email">shreya.doshi@gmail.com</p>
+      </div>
+      <div class="col right reveal">
+        <a class="icon" href="#"><i class="fa-brands fa-linkedin"></i></a>
+        <a class="icon" href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a class="icon" href="#"><i class="fa-brands fa-behance"></i></a>
+        <a class="icon" href="mailto:shreya.doshi@gmail.com"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
